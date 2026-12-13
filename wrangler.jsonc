@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "problem-dashboard-cloudflare",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "secrets": {
+    "required": ["DASHBOARD_USERS"]
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "problem-dashboard-cloudflare-db",
+      "database_id": "82f02653-c1ba-45b4-90fa-7c9e02a604f6"
+    }
+  ]
+}

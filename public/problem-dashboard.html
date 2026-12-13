@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Interview Prep - Problem Dashboard</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;--panel:#ffffff;--panel2:#f1f5fb;--text:#172033;--muted:#66728a;
+      --border:#d9e1ee;--accent:#315fdc;--accent2:#087f6f;--good:#15803d;--warn:#b7791f;
+      --bad:#c53030;--shadow:0 14px 34px rgba(25,42,70,.10)
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);background:radial-gradient(circle at top left,#e7efff 0,transparent 34rem),radial-gradient(circle at top right,#f3e8ff 0,transparent 30rem),var(--bg);line-height:1.35
+    }
+    header{max-width:1500px;margin:0 auto;padding:30px 22px 16px}
+    h1{font-size:clamp(2rem,4vw,3.7rem);letter-spacing:-.05em;margin:0 0 8px}
+    .subtitle{color:var(--muted);max-width:850px}
+    .toolbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(255,255,255,.86);border-block:1px solid rgba(30,45,75,.10)}
+    .toolbar-inner{max-width:1500px;margin:0 auto;padding:12px 22px;display:grid;gap:10px;grid-template-columns:1fr auto auto auto auto auto auto;align-items:center}
+    input,select,button{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 11px;font:inherit}
+    input{width:100%}
+    button{cursor:pointer}
+    button:hover,select:hover,input:focus{border-color:var(--accent);outline:none}
+    main{max-width:1500px;margin:0 auto;padding:20px 22px}
+    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    .metric{background:rgba(255,255,255,.88);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+    .metric strong{display:block;font-size:1.8rem;letter-spacing:-.04em}.metric span{color:var(--muted)}
+    .workload{background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-bottom:16px;overflow:hidden}
+    .workload-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .workload h2{font-size:1rem;margin:0 0 3px;letter-spacing:-.02em}.workload-note{color:var(--muted);font-size:.86rem}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;color:var(--muted);font-size:.82rem}.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}.swatch{width:10px;height:10px;border-radius:3px;display:inline-block}.sw-must{background:#315fdc}.sw-optional{background:#16a34a}.sw-redo{background:#c53030}
+    .chart{height:220px;display:grid;grid-template-columns:repeat(26,minmax(18px,1fr));gap:7px;align-items:end;padding:8px 0 0}
+    .bar-wrap{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.bar{width:100%;height:168px;display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:11px;background:#eef2f7;overflow:hidden;border:1px solid rgba(35,54,89,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+    .seg{width:100%;min-height:0}.seg.must{background:linear-gradient(180deg,#5b7ff0,#315fdc)}.seg.optional{background:linear-gradient(180deg,#4ade80,#16a34a)}.seg.redo{background:linear-gradient(180deg,#ef7272,#c53030)}
+    .bar-label{font-size:.72rem;color:var(--muted);font-weight:800}.bar-total{font-size:.68rem;color:var(--text);font-weight:900;line-height:1}
+    .bar-wrap:hover .bar{outline:2px solid rgba(49,95,220,.25);outline-offset:2px}
+    #days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+    .day{position:relative;background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:visible;margin:0}
+    .day:hover{z-index:30}
+    .day[open] summary{border-bottom:1px solid var(--border)}
+    summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:13px 15px;align-items:center}
+    summary::-webkit-details-marker{display:none}
+    .day-number{color:var(--accent2);font-weight:800;margin-right:8px}.day-topic{font-weight:800}
+    .day-summary{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:.84rem;justify-content:flex-end}.day-summary span{white-space:nowrap}
+    .day-body{padding:12px;display:grid;gap:12px}
+    .day-section h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 7px;display:flex;align-items:center;gap:6px}
+    .count{color:var(--accent2);font-weight:800}
+    .cards{display:flex;flex-direction:column;gap:6px}
+    .problem{
+      position:relative;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid rgba(35,54,89,.10);
+      min-height:38px;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease
+    }
+    .problem:hover{z-index:40;transform:translateY(-1px);border-color:var(--accent);background:linear-gradient(180deg,#ffffff,#eef4ff)}
+    .problem.done .title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(21,128,61,.75)}
+    .problem input{width:16px;height:16px;accent-color:var(--good);cursor:pointer;flex:0 0 auto}
+    .problem:not([onclick]),.problem input:disabled{cursor:default}
+    .title-row{min-width:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;flex:1}
+    .title{font-weight:720;font-size:.95rem;line-height:1.2}
+    .difficulty{font-size:.73rem;font-weight:800;padding:2px 6px;border-radius:999px;border:1px solid rgba(35,54,89,.12);line-height:1;white-space:nowrap}
+    .diff-Easy{color:var(--good);background:rgba(21,128,61,.08)}
+    .diff-Medium{color:var(--warn);background:rgba(183,121,31,.10)}
+    .diff-Hard{color:var(--bad);background:rgba(197,48,48,.08)}
+    .neetcode-tag{font-size:.73rem;font-weight:900;padding:2px 6px;border-radius:999px;border:1px solid rgba(49,95,220,.18);line-height:1;white-space:nowrap;color:var(--accent);background:rgba(49,95,220,.08)}
+    .redo-btn{padding:4px 8px;border-radius:999px;font-size:.72rem;font-weight:900;line-height:1;border:1px solid #cbd5e1;color:#475569;background:#f8fafc;white-space:nowrap;min-width:74px;text-align:center}
+    .redo-btn.active{color:#fff;background:var(--bad);border-color:var(--bad);box-shadow:0 0 0 2px rgba(197,48,48,.12)}
+    .redo-btn:hover{border-color:var(--bad);color:var(--bad)}
+    .redo-btn.active:hover{color:#fff;background:#a52626}
+    .reproject-btn{font-weight:800;color:#fff;background:var(--accent);border-color:var(--accent)}
+    .reproject-btn:hover{background:#244cb8;color:#fff}
+    .redo-task{border-color:rgba(197,48,48,.22);background:linear-gradient(180deg,#fff,#fff7f7)}
+    .redo-task.done .title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(21,128,61,.75)}
+    .redo-meta{font-size:.76rem;color:var(--muted);white-space:nowrap}
+    .delete-redo{padding:3px 8px;border-radius:999px;font-size:.8rem;font-weight:900;line-height:1;color:var(--bad);background:#fff;border-color:rgba(197,48,48,.35)}
+    .delete-redo:hover{color:#fff;background:var(--bad);border-color:var(--bad)}
+    .redo-details{border:1px solid rgba(197,48,48,.16);border-radius:14px;background:rgba(255,247,247,.65);overflow:visible}
+    .redo-details summary{padding:8px 10px;gap:8px;border-bottom:0}
+    .redo-details[open] summary{border-bottom:1px solid rgba(197,48,48,.14);margin-bottom:7px}
+    .redo-details summary::before{content:'▸';color:var(--bad);font-weight:900;transition:transform .12s ease}
+    .redo-details[open] summary::before{transform:rotate(90deg)}
+    .redo-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+    .redo-counts{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;font-size:.78rem;color:var(--muted)}
+    .redo-counts span{white-space:nowrap}.redo-counts strong{color:var(--accent2)}.redo-counts .todo strong{color:var(--bad)}
+    .redo-details .cards{padding:0 10px 10px}
+    .tip{display:none;position:absolute;left:34px;right:10px;top:calc(100% + 6px);z-index:100;background:#ffffff;border:1px solid var(--border);box-shadow:0 18px 44px rgba(25,42,70,.18);border-radius:12px;padding:10px;color:#263247;font-size:.86rem}
+    .problem:hover .tip{display:block}.hidden{display:none!important}.save{min-width:76px;color:var(--muted)}.save.ok{color:var(--good)}.save.err{color:var(--bad)}
+    footer{max-width:1500px;margin:8px auto 30px;padding:0 22px;color:var(--muted);font-size:.9rem}code{color:var(--accent2)}
+    @media (max-width:1180px){#days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:780px){.toolbar-inner{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.workload{overflow-x:auto}.chart{min-width:760px}#days{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Java Interview Prep</h1>
+  <p class="subtitle">Compact problem dashboard generated from the full agenda. Hover a problem for its description.<span id="editHint" hidden> Click a problem row to toggle done. Mark Redo for problems you could not solve by yourself.</span></p>
+</header>
+<section class="toolbar">
+  <div class="toolbar-inner">
+    <input id="search" placeholder="Search problems or topics...">
+    <select id="sectionFilter"><option value="all">All sections</option><option value="must_solve">Must solve</option><option value="optional">Optional</option><option value="mixed_practice">Mixed practice</option><option value="mock_interview">Mock interview</option><option value="task_redo">Task redos</option></select>
+    <select id="doneFilter"><option value="all">All</option><option value="open">Open only</option><option value="done">Done only</option></select>
+    <select id="redoFilter"><option value="all">All redo statuses</option><option value="redo">Redo only</option><option value="not-redo">Not redo</option></select>
+    <button id="reprojectRedo" class="reproject-btn" hidden>Reproject redo</button>
+    <button id="toggleDays">Collapse all</button>
+    <span id="accessMode" class="save" hidden>Read-only</span>
+    <span id="saveStatus" class="save"></span>
+  </div>
+</section>
+<main><section class="metrics" id="metrics"></section><section class="workload" id="workload"></section><section id="days"></section></main>
+<script>
+let config;
+let canEdit=false;
+const sectionNames={must_solve:'Must solve',optional:'Optional',mixed_practice:'Mixed practice',mock_interview:'Mock interview',task_redo:'Task redos'};
+const difficultyRank={Easy:0,Medium:1,Hard:2};
+const $=id=>document.getElementById(id);
+const esc=s=>(s??'').toString().replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+async function load(){
+  const r=await fetch('/api/config');
+  if(!r.ok)throw new Error(`Dashboard request failed (${r.status})`);
+  config=await r.json();
+  canEdit=r.headers.get('X-Dashboard-Role')==='admin';
+  $('reprojectRedo').hidden=!canEdit;
+  $('accessMode').hidden=canEdit;
+  $('editHint').hidden=!canEdit;
+  ensureClientRedoSchedule();
+  render();
+}
+function ensureClientRedoSchedule(){
+  config.redo_schedule=config.redo_schedule||{intervals:[1,3,7],tasks:[],deleted_task_ids:[]};
+  config.redo_schedule.tasks=config.redo_schedule.tasks||[];
+}
+function allItems(){
+  return config.days.flatMap(d=>d.items.map(i=>({...i,day:d.learning_day,topic:d.topic,desc:(config.problems[i.problem_id]||{}).description||''})));
+}
+function redoTasks(){
+  ensureClientRedoSchedule();
+  return config.redo_schedule.tasks||[];
+}
+function redoTasksForDay(dayNumber){
+  return redoTasks().filter(t=>Number(t.target_day)===Number(dayNumber));
+}
+function render(){
+  ensureClientRedoSchedule();
+  const items=allItems(),done=items.filter(i=>i.done).length,redo=items.filter(i=>i.redo).length;
+  const tasks=redoTasks(),redoDone=tasks.filter(t=>t.done).length;
+  $('metrics').innerHTML=`<div class="metric"><strong>${config.days.length}</strong><span>learning days</span></div><div class="metric"><strong>${items.length}</strong><span>agenda solve items</span></div><div class="metric"><strong>${done}</strong><span>done</span></div><div class="metric"><strong>${redo}</strong><span>marked redo</span></div><div class="metric"><strong>${redoDone}/${tasks.length}</strong><span>projected redos done</span></div>`;
+  $('workload').innerHTML=workloadChartHtml();
+  $('days').innerHTML=config.days.map(dayHtml).join('');
+  applyFilters();
+}
+function workloadForDay(dayNumber){
+  const day=config.days.find(d=>Number(d.learning_day)===Number(dayNumber));
+  const due=redoTasksForDay(dayNumber);
+  const redoTodo=due.filter(t=>!t.done).length;
+  if(!day)return {day:dayNumber,must:0,optional:0,redo:redoTodo,total:redoTodo};
+  const must=day.items.filter(i=>['must_solve','mixed_practice','mock_interview'].includes(i.section)&&!i.done).length;
+  const optional=day.items.filter(i=>i.section==='optional'&&!i.done).length;
+  return {day:dayNumber,must,optional,redo:redoTodo,total:must+optional+redoTodo};
+}
+function workloadChartHtml(){
+  const rows=Array.from({length:26},(_,i)=>workloadForDay(i+1));
+  const max=Math.max(1,...rows.map(r=>r.total));
+  const bars=rows.map(r=>{
+    const mustH=r.must/max*100, optionalH=r.optional/max*100, redoH=r.redo/max*100;
+    const title=`Day ${r.day}: ${r.total} total (${r.must} must/mixed, ${r.optional} optional, ${r.redo} redo todo)`;
+    return `<div class="bar-wrap" title="${esc(title)}"><div class="bar-total">${r.total}</div><div class="bar"><div class="seg must" style="height:${mustH}%"></div><div class="seg optional" style="height:${optionalH}%"></div><div class="seg redo" style="height:${redoH}%"></div></div><div class="bar-label">D${r.day}</div></div>`;
+  }).join('');
+  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1–26: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart">${bars}</div>`;
+}
+function dayHtml(day){
+  const total=day.items.length,done=day.items.filter(i=>i.done).length;
+  const due=redoTasksForDay(day.learning_day);
+  const dueDone=due.filter(t=>t.done).length;
+  const groups=['task_redo','must_solve','optional','mixed_practice','mock_interview'].map(sec=>sec==='task_redo'?redoSectionHtml(day,due):sectionHtml(day,sec)).join('');
+  const redoSummary=due.length?`<span>${dueDone}/${due.length} redos</span>`:'';
+  return `<details class="day" open data-topic="${esc(day.topic.toLowerCase())}" data-day="${day.learning_day}"><summary><div><span class="day-number">Day ${day.learning_day}</span><span class="day-topic">${esc(day.topic)}</span></div><div class="day-summary">${redoSummary}<span>${done}/${total} done</span><span>${total} items</span></div></summary><div class="day-body">${groups}</div></details>`;
+}
+function sectionHtml(day,sec){
+  const items=day.items
+    .filter(i=>i.section===sec)
+    .slice()
+    .sort((a,b)=>{
+      const pa=config.problems[a.problem_id]||{};
+      const pb=config.problems[b.problem_id]||{};
+      const da=a.difficulty||pa.difficulty||'';
+      const db=b.difficulty||pb.difficulty||'';
+      const ra=Object.prototype.hasOwnProperty.call(difficultyRank,da)?difficultyRank[da]:3;
+      const rb=Object.prototype.hasOwnProperty.call(difficultyRank,db)?difficultyRank[db]:3;
+      return ra-rb || a.title.localeCompare(b.title);
+    });
+  if(!items.length)return '';
+  return `<section class="day-section" data-section="${sec}"><h3>${sectionNames[sec]} <span class="count">${items.length}</span></h3><div class="cards">${items.map(i=>problemHtml(day,i)).join('')}</div></section>`;
+}
+function redoSectionHtml(day,tasks){
+  if(!tasks.length)return '';
+  const sorted=tasks.slice().sort((a,b)=>a.source_day-b.source_day || a.title.localeCompare(b.title) || a.interval-b.interval);
+  const solved=sorted.filter(t=>t.done).length;
+  const todo=sorted.length-solved;
+  return `<details class="day-section redo-details" data-section="task_redo"><summary><span class="redo-title">Task redos</span><span class="redo-counts"><span><strong>${solved}</strong> solved</span><span class="todo"><strong>${todo}</strong> todo</span><span>${sorted.length} total</span></span></summary><div class="cards">${sorted.map(redoTaskHtml).join('')}</div></details>`;
+}
+function problemHtml(day,i){
+  const p=config.problems[i.problem_id]||{};
+  const desc=p.description||'';
+  const diff=i.difficulty||p.difficulty||'';
+  const redo=!!i.redo;
+  const nc=!!p.neetcode;
+  const ncTitle=p.neetcode_category?`NeetCode 150 - ${p.neetcode_category}`:'NeetCode 150';
+  const id=esc(i.id);
+  const rowAction=canEdit?`onclick="toggleProblem('${id}')"`:'';
+  const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setDone('${id}',this.checked)"`:'disabled';
+  const redoControl=canEdit
+    ? `<button class="redo-btn ${redo?'active':''}" title="Mark this for future redo" onclick="event.stopPropagation(); setRedo('${id}',${!redo})">REDO</button>`
+    : redo?'<span class="redo-btn active">REDO</span>':'';
+  return `<article class="problem ${i.section} ${i.done?'done':''} ${redo?'redo':''}" data-kind="problem" data-id="${id}" data-title="${esc(i.title.toLowerCase())}" data-topic="${esc(day.topic.toLowerCase())}" data-section="${i.section}" data-done="${i.done}" data-redo="${redo}" data-neetcode="${nc}" ${rowAction}><input type="checkbox" ${i.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(i.title)}</span>${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${nc?`<span class="neetcode-tag" title="${esc(ncTitle)}">NeetCode</span>`:''}</div>${redoControl}<div class="tip">${esc(desc)}</div></article>`;
+}
+function redoTaskHtml(t){
+  const diff=t.difficulty||((config.problems[t.problem_id]||{}).difficulty)||'';
+  const desc=(config.problems[t.problem_id]||{}).description||'';
+  const meta=`Day ${t.source_day} +${t.interval}`;
+  const id=esc(t.id);
+  const rowAction=canEdit?`onclick="toggleRedoTask('${id}')"`:'';
+  const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setRedoTaskDone('${id}',this.checked)"`:'disabled';
+  const deleteControl=canEdit?`<button class="delete-redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">×</button>`:'';
+  return `<article class="problem redo-task ${t.done?'done':''}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} — ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}</div></article>`;
+}
+function findItem(id){
+  for(const day of config.days){
+    const item=day.items.find(i=>i.id===id);
+    if(item)return item;
+  }
+  return null;
+}
+function findRedoTask(id){
+  return redoTasks().find(t=>t.id===id)||null;
+}
+function toggleProblem(id){
+  const item=findItem(id);
+  if(item)setDone(id,!item.done);
+}
+function toggleRedoTask(id){
+  const task=findRedoTask(id);
+  if(task)setRedoTaskDone(id,!task.done);
+}
+async function setDone(id,done){
+  return saveItem(id,{done});
+}
+async function setRedo(id,redo){
+  await saveItem(id,{redo});
+  return reprojectRedo();
+}
+async function setRedoTaskDone(id,done){
+  return saveRedoTask(id,{done});
+}
+async function saveItem(id,payload){
+  return saveFetch('/api/item/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)},'Saving...','Saved');
+}
+async function saveRedoTask(id,payload){
+  return saveFetch('/api/redo-task/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)},'Saving redo...','Saved');
+}
+async function deleteRedoTask(id){
+  if(!confirm('Delete this projected redo task?'))return;
+  return saveFetch('/api/redo-task/'+encodeURIComponent(id),{method:'DELETE'},'Deleting...','Deleted');
+}
+async function reprojectRedo(){
+  return saveFetch('/api/redo/reproject',{method:'POST'},'Reprojecting...','Reprojected');
+}
+async function saveFetch(url,options,busy,ok){
+  if(!canEdit)return;
+  $('saveStatus').textContent=busy;
+  $('saveStatus').className='save';
+  try{
+    const r=await fetch(url,options);
+    if(!r.ok)throw new Error(await r.text());
+    config=await r.json();
+    ensureClientRedoSchedule();
+    $('saveStatus').textContent=ok;
+    $('saveStatus').className='save ok';
+    render();
+    setTimeout(()=>{$('saveStatus').textContent=''},1200);
+    return config;
+  }catch(e){
+    $('saveStatus').textContent='Save failed';
+    $('saveStatus').className='save err';
+    alert(e.message);
+    throw e;
+  }
+}
+function applyFilters(){
+  const q=$('search').value.trim().toLowerCase(),sec=$('sectionFilter').value,df=$('doneFilter').value,rf=$('redoFilter').value;
+  document.querySelectorAll('.problem').forEach(el=>{
+    const okQ=!q||el.dataset.title.includes(q)||el.dataset.topic.includes(q);
+    const okS=sec==='all'||el.dataset.section===sec;
+    const okD=df==='all'||(df==='done')===(el.dataset.done==='true');
+    const okR=rf==='all'||(rf==='redo')===(el.dataset.redo==='true');
+    el.classList.toggle('hidden',!(okQ&&okS&&okD&&okR));
+  });
+  document.querySelectorAll('.day-section').forEach(s=>s.classList.toggle('hidden',!s.querySelector('.problem:not(.hidden)')));
+  document.querySelectorAll('.day').forEach(d=>d.classList.toggle('hidden',!d.querySelector('.problem:not(.hidden)')));
+}
+['search','sectionFilter','doneFilter','redoFilter'].forEach(id=>$(id).addEventListener('input',applyFilters));
+$('reprojectRedo').onclick=reprojectRedo;
+$('toggleDays').onclick=()=>{
+  const ds=[...document.querySelectorAll('.day:not(.hidden)')];
+  const anyOpen=ds.some(d=>d.open);
+  ds.forEach(d=>d.open=!anyOpen);
+  $('toggleDays').textContent=anyOpen?'Expand all':'Collapse all';
+};
+load().catch(()=>{
+  $('saveStatus').textContent='Could not load the dashboard';
+  $('saveStatus').className='save err';
+});
+</script>
+</body></html>

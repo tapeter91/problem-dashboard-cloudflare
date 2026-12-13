@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.npm-cache/
+.migration/
+.dev.vars*
+.env*
+__pycache__/

@@ -75,7 +75,7 @@ npx.cmd wrangler d1 export DB --remote --output .migration/dashboard-backup.sql
 
 ## Problem tags and redo scheduling
 
-Both views filter agenda items and projected tasks by problem tag. The original catalog is STANDARD. The 25 EXTRA items start solved in Optional. Each change to done or redo recalculates the schedule in the same revision as the edit. Run `node --test scripts/dashboard.test.mjs` to check this behavior.
+Both views filter agenda items and projected tasks by problem tag. The original catalog is STANDARD. The original 25 EXTRA items start solved in Optional. Intersection of Two Linked Lists starts open on Day 5. Each change to done or redo recalculates the schedule in the same revision as the edit. Run `node --test scripts/dashboard.test.mjs` to check this behavior.
 
 Fresh seeds include the tags. For a database that predates tags, take a private snapshot and generate the revision-guarded update from the project directory.
 

@@ -8,8 +8,13 @@ test('tag import keeps existing progress and can be repeated after edits', () =>
   const config = { problems: { old: {} }, days: [1,2,4,5].map(learning_day => ({ learning_day, items: [] })) };
   addTags(config);
   assert.equal(config.problems.old.tag, 'STANDARD');
-  assert.deepEqual(config.days.map(d => d.items.length), [6,8,10,1]);
-  assert.ok(config.days.flatMap(d => d.items).every(i => i.done && !i.redo && config.problems[i.problem_id].tag === 'EXTRA'));
+  assert.deepEqual(config.days.map(d => d.items.length), [6,8,10,2]);
+  const items = config.days.flatMap(d => d.items);
+  assert.equal(items.filter(i => i.done).length, 25);
+  const intersection = config.days[3].items.find(i => i.problem_id === 'intersection-of-two-linked-lists');
+  assert.equal(intersection.done, false);
+  assert.ok(items.every(i => !i.redo && config.problems[i.problem_id].tag === 'EXTRA'));
+  intersection.done = true;
   config.days[0].items[0].done = false;
   const before = structuredClone(config);
   addTags(config);

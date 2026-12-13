@@ -24,11 +24,12 @@ const extras = [
   [4, 'Decode String', 'Medium', 'Expand nested k[text] expressions by repeating the enclosed text k times.'],
   [4, 'Exclusive Time of Functions', 'Medium', 'Compute exclusive execution times from start and end logs of nested calls.'],
   [5, 'Add Two Numbers', 'Medium', 'Add two integers stored as reversed linked lists of digits and return the sum in the same format.'],
+  [5, 'Intersection of Two Linked Lists', 'Easy', 'Return the first node shared by two singly linked lists, or null if they do not intersect. Compare node references, not values, and leave both lists unchanged.', false],
 ];
 
 export function addTags(config) {
   for (const problem of Object.values(config.problems)) problem.tag ??= 'STANDARD';
-  for (const [number, title, difficulty, description] of extras) {
+  for (const [number, title, difficulty, description, done = true] of extras) {
     const id = title.toLowerCase().replaceAll(' ', '-');
     const day = config.days.find(d => d.learning_day === number);
     if (!day) throw new Error('Missing day ' + number);
@@ -44,7 +45,7 @@ export function addTags(config) {
     };
     day.items.push({
       id: `day${number}-optional-${id}`, problem_id: id, title, raw_title: title,
-      difficulty, section: 'optional', done: true, redo: false, notes: '',
+      difficulty, section: 'optional', done, redo: false, notes: '',
     });
   }
 }

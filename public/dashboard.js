@@ -65,17 +65,7 @@ function render(){
     $('metrics').innerHTML=`<div class="metric"><strong>${config.days.length}</strong><span>learning days</span></div><div class="metric"><strong>${items.length}</strong><span>agenda solve items</span></div><div class="metric"><strong>${done}</strong><span>done</span></div><div class="metric"><strong>${redo}</strong><span>marked redo</span></div><div class="metric"><strong>${redoDone}/${tasks.length}</strong><span>projected redos done</span></div>`;
   }
   $('workload').innerHTML=workloadChartHtml();
-  const states=new Map([...document.querySelectorAll('.day')].map(day=>[
-    day.dataset.day, {open:day.open, redo:day.querySelector('.redo-details')?.open}
-  ]));
-  $('days').innerHTML=visibleDays().map(dayHtml).join('');
-  for(const day of document.querySelectorAll('.day')){
-    const state=states.get(day.dataset.day);
-    if(!state)continue;
-    day.open=state.open;
-    const redo=day.querySelector('.redo-details');
-    if(redo)redo.open=!!state.redo;
-  }
+  dayPanels.render(visibleDays().map(dayHtml).join(''));
   applyFilters();
 }
 function workloadForDay(dayNumber){
@@ -104,7 +94,7 @@ function dayHtml(day){
   const dueDone=due.filter(t=>t.done).length;
   const groups=['task_redo','must_solve','optional','mixed_practice','mock_interview'].map(sec=>sec==='task_redo'?redoSectionHtml(day,due):sectionHtml(day,sec)).join('');
   const redoSummary=due.length?`<span>${dueDone}/${due.length} redos</span>`:'';
-  return `<details class="day" open data-topic="${esc(day.topic.toLowerCase())}" data-day="${day.learning_day}"><summary><div><span class="day-number">Day ${day.learning_day}</span><span class="day-topic">${esc(day.topic)}</span></div><div class="day-summary">${redoSummary}<span>${done}/${total} done</span><span>${total} items</span></div></summary><div class="day-body">${groups}</div></details>`;
+  return `<details class="day" data-topic="${esc(day.topic.toLowerCase())}" data-day="${day.learning_day}"><summary><div><span class="day-number">Day ${day.learning_day}</span><span class="day-topic">${esc(day.topic)}</span></div><div class="day-summary">${redoSummary}<span>${done}/${total} done</span><span>${total} items</span></div></summary><div class="day-body">${groups}</div></details>`;
 }
 function sectionHtml(day,sec){
   const items=day.items
@@ -224,15 +214,10 @@ function applyFilters(){
   document.querySelectorAll('.day-section').forEach(s=>s.classList.toggle('hidden',!s.querySelector('.problem:not(.hidden)')));
   document.querySelectorAll('.day').forEach(d=>d.classList.toggle('hidden',!d.querySelector('.problem:not(.hidden)')));
   if($('empty'))$('empty').hidden=!!document.querySelector('.day:not(.hidden)');
+  dayPanels.updateButton();
 }
 ['search','sectionFilter','doneFilter','redoFilter'].forEach(id=>$(id).addEventListener('input',applyFilters));
 $('tagFilter').onchange=render;
-$('toggleDays').onclick=()=>{
-  const ds=[...document.querySelectorAll('.day:not(.hidden)')];
-  const anyOpen=ds.some(d=>d.open);
-  ds.forEach(d=>d.open=!anyOpen);
-  $('toggleDays').textContent=anyOpen?'Expand all':'Collapse all';
-};
 load().catch(()=>{
   $('saveStatus').textContent='Could not load the dashboard';
   $('saveStatus').className='save err';

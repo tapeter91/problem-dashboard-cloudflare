@@ -69,8 +69,8 @@
     .redo-btn.active{color:#fff;background:var(--bad);border-color:var(--bad);box-shadow:0 0 0 2px rgba(197,48,48,.12)}
     .redo-btn:hover{border-color:var(--bad);color:var(--bad)}
     .redo-btn.active:hover{color:#fff;background:#a52626}
-    .reproject-btn{font-weight:800;color:#fff;background:var(--accent);border-color:var(--accent)}
-    .reproject-btn:hover{background:#244cb8;color:#fff}
+
+
     .redo-task{border-color:rgba(197,48,48,.22);background:linear-gradient(180deg,#fff,#fff7f7)}
     .redo-task.done .title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(21,128,61,.75)}
     .redo-meta{font-size:.76rem;color:var(--muted);white-space:nowrap}
@@ -90,6 +90,8 @@
     footer{max-width:1500px;margin:8px auto 30px;padding:0 22px;color:var(--muted);font-size:.9rem}code{color:var(--accent2)}
     @media (max-width:1180px){#days{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:780px){.toolbar-inner{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.workload{overflow-x:auto}.chart{min-width:760px}#days{grid-template-columns:1fr}}
+    .problem-tag{font-size:10px;font-weight:750;letter-spacing:.04em;border-radius:5px;padding:2px 5px;background:#edf1f7;color:#475569}
+    .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
   <style>
     :root{--bg:#f5f7fb;--panel:#fff;--panel2:#f8fafc;--text:#101828;--muted:#667085;--border:#e4e7ec;--accent:#5b5bd6;--accent2:#0e9384;--good:#079455;--warn:#dc6803;--bad:#f04438;--shadow:0 14px 40px rgba(16,24,40,.08)}
@@ -104,7 +106,7 @@
     h1{max-width:780px;font-size:clamp(2.35rem,5vw,4.6rem);line-height:.98;letter-spacing:-.065em;margin:0 0 14px}.subtitle{color:#b9c0ce;max-width:720px;font-size:1rem;line-height:1.6;margin:0}
     .toolbar{top:10px;border:0;background:transparent;backdrop-filter:none;padding:12px 0 2px}.toolbar-inner{max-width:1456px;padding:11px 12px;grid-template-columns:minmax(230px,1.45fr) repeat(3,minmax(128px,.65fr)) auto auto auto;border:1px solid rgba(208,213,221,.84);border-radius:18px;background:rgba(255,255,255,.91);backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(16,24,40,.09)}
     input,select,button{min-height:40px;border-color:var(--border);border-radius:11px;background:#fff;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}input:focus,select:focus{border-color:#8b8bf1;box-shadow:0 0 0 3px rgba(91,91,214,.12)}button:hover{transform:translateY(-1px)}
-    .reproject-btn{background:var(--accent);border-color:var(--accent);box-shadow:0 5px 14px rgba(91,91,214,.2)}.reproject-btn:hover{background:#4848bd;border-color:#4848bd}#toggleDays{font-weight:750}
+    #toggleDays{font-weight:750}
     main{max-width:1456px;padding:24px 0 40px}.metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:18px}.metric{position:relative;overflow:hidden;border-color:var(--border);border-radius:19px;padding:18px 19px;box-shadow:0 1px 2px rgba(16,24,40,.035);background:rgba(255,255,255,.94)}
     .metric strong{font-size:2rem;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}.metric span{display:block;margin-top:9px;font-size:.76rem;font-weight:700}.metric:first-child{background:#222450;border-color:#222450}.metric:first-child strong{color:#fff}.metric:first-child span{color:#b8b9f4}
     .metric:nth-child(3):after,.metric:nth-child(4):after,.metric:nth-child(5):after{content:"";position:absolute;right:14px;top:14px;width:8px;height:8px;border-radius:50%}.metric:nth-child(3):after{background:var(--good);box-shadow:0 0 0 5px rgba(7,148,85,.09)}.metric:nth-child(4):after,.metric:nth-child(5):after{background:#f97066;box-shadow:0 0 0 5px rgba(240,68,56,.08)}
@@ -119,6 +121,8 @@
     @media(max-width:1500px){header,.toolbar-inner,main,footer{margin-left:22px;margin-right:22px}}@media(max-width:1100px){.toolbar-inner{grid-template-columns:1fr 1fr 1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric:first-child{grid-column:span 2}}
     @media(max-width:780px){header{margin:10px 10px 0;padding:24px 20px 27px;border-radius:22px}.hero-meta{margin-bottom:22px}h1{font-size:2.65rem}.subtitle{font-size:.9rem}.toolbar{top:4px;padding-top:8px}.toolbar-inner{margin-inline:10px;grid-template-columns:1fr 1fr;padding:9px}.toolbar-inner input{grid-column:1/-1}.save{display:none}.metrics{grid-template-columns:1fr 1fr}.metric:first-child{grid-column:1/-1}.workload{border-radius:18px;padding:17px 15px}.workload-head{display:block}.legend{justify-content:flex-start;margin-top:10px}main{margin:0;padding:16px 10px 32px}#days{grid-template-columns:1fr}.day:hover{transform:none}footer{margin-inline:10px}}
     @media(max-width:460px){.classic-link{display:none}.toolbar-inner{grid-template-columns:1fr}.toolbar-inner input{grid-column:auto}.metrics{grid-template-columns:1fr}.metric:first-child{grid-column:auto}.day-summary span:first-child{display:none}.day-topic{font-size:.82rem}}
+    .problem-tag{font-size:10px;font-weight:750;letter-spacing:.04em;border-radius:5px;padding:2px 5px;background:#edf1f7;color:#475569}
+    .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
 </head>
 <body>
@@ -133,7 +137,7 @@
     <select id="sectionFilter"><option value="all">All sections</option><option value="must_solve">Must solve</option><option value="optional">Optional</option><option value="mixed_practice">Mixed practice</option><option value="mock_interview">Mock interview</option><option value="task_redo">Task redos</option></select>
     <select id="doneFilter"><option value="all">All</option><option value="open">Open only</option><option value="done">Done only</option></select>
     <select id="redoFilter"><option value="all">All redo statuses</option><option value="redo">Redo only</option><option value="not-redo">Not redo</option></select>
-    <button id="reprojectRedo" class="reproject-btn" hidden>Reproject redo</button>
+    <select id="tagFilter" aria-label="Problem tag"><option value="all">All tags</option><option value="STANDARD">STANDARD only</option><option value="EXTRA">EXTRA only</option></select>
     <button id="toggleDays">Collapse all</button>
     <span id="accessMode" class="save" hidden>Read-only</span>
     <span id="saveStatus" class="save"></span>
@@ -153,7 +157,6 @@ async function load(){
   if(!r.ok)throw new Error(`Dashboard request failed (${r.status})`);
   config=await r.json();
   canEdit=r.headers.get('X-Dashboard-Role')==='admin';
-  $('reprojectRedo').hidden=!canEdit;
   $('accessMode').hidden=canEdit;
   ensureClientRedoSchedule();
   render();
@@ -162,12 +165,26 @@ function ensureClientRedoSchedule(){
   config.redo_schedule=config.redo_schedule||{intervals:[1,3,7],tasks:[],deleted_task_ids:[]};
   config.redo_schedule.tasks=config.redo_schedule.tasks||[];
 }
+function problemTag(item){
+  return config.problems[item.problem_id]?.tag==='EXTRA'?'EXTRA':'STANDARD';
+}
+function tagHtml(item){
+  const tag=problemTag(item);
+  return `<span class="problem-tag ${tag.toLowerCase()}">${tag}</span>`;
+}
+function matchesTag(item){
+  const selected=$('tagFilter').value;
+  return selected==='all'||problemTag(item)===selected;
+}
+function visibleDays(){
+  return config.days.map(day=>({...day,items:day.items.filter(matchesTag)}));
+}
 function allItems(){
-  return config.days.flatMap(d=>d.items.map(i=>({...i,day:d.learning_day,topic:d.topic,desc:(config.problems[i.problem_id]||{}).description||''})));
+  return visibleDays().flatMap(d=>d.items.map(i=>({...i,day:d.learning_day,topic:d.topic,desc:(config.problems[i.problem_id]||{}).description||''})));
 }
 function redoTasks(){
   ensureClientRedoSchedule();
-  return config.redo_schedule.tasks||[];
+  return config.redo_schedule.tasks.filter(matchesTag);
 }
 function redoTasksForDay(dayNumber){
   return redoTasks().filter(t=>Number(t.target_day)===Number(dayNumber));
@@ -178,11 +195,11 @@ function render(){
   const tasks=redoTasks(),redoDone=tasks.filter(t=>t.done).length;
   $('metrics').innerHTML=`<div class="metric"><strong>${config.days.length}</strong><span>learning days</span></div><div class="metric"><strong>${items.length}</strong><span>agenda solve items</span></div><div class="metric"><strong>${done}</strong><span>done</span></div><div class="metric"><strong>${redo}</strong><span>marked redo</span></div><div class="metric"><strong>${redoDone}/${tasks.length}</strong><span>projected redos done</span></div>`;
   $('workload').innerHTML=workloadChartHtml();
-  $('days').innerHTML=config.days.map(dayHtml).join('');
+  $('days').innerHTML=visibleDays().map(dayHtml).join('');
   applyFilters();
 }
 function workloadForDay(dayNumber){
-  const day=config.days.find(d=>Number(d.learning_day)===Number(dayNumber));
+  const day=visibleDays().find(d=>Number(d.learning_day)===Number(dayNumber));
   const due=redoTasksForDay(dayNumber);
   const redoTodo=due.filter(t=>!t.done).length;
   if(!day)return {day:dayNumber,must:0,optional:0,redo:redoTodo,total:redoTodo};
@@ -245,7 +262,7 @@ function problemHtml(day,i){
   const redoControl=canEdit
     ? `<button class="redo-btn ${redo?'active':''}" title="Mark this for future redo" onclick="event.stopPropagation(); setRedo('${id}',${!redo})">REDO</button>`
     : redo?'<span class="redo-btn active">REDO</span>':'';
-  return `<article class="problem ${i.section} ${i.done?'done':''} ${redo?'redo':''}" data-kind="problem" data-id="${id}" data-title="${esc(i.title.toLowerCase())}" data-topic="${esc(day.topic.toLowerCase())}" data-section="${i.section}" data-done="${i.done}" data-redo="${redo}" data-neetcode="${nc}" ${rowAction}><input type="checkbox" ${i.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(i.title)}</span>${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${nc?`<span class="neetcode-tag" title="${esc(ncTitle)}">NeetCode</span>`:''}</div>${redoControl}<div class="tip">${esc(desc)}</div></article>`;
+  return `<article class="problem ${i.section} ${i.done?'done':''} ${redo?'redo':''}" data-kind="problem" data-id="${id}" data-title="${esc(i.title.toLowerCase())}" data-topic="${esc(day.topic.toLowerCase())}" data-section="${i.section}" data-done="${i.done}" data-redo="${redo}" data-neetcode="${nc}" ${rowAction}><input type="checkbox" ${i.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(i.title)}</span>${tagHtml(i)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${nc?`<span class="neetcode-tag" title="${esc(ncTitle)}">NeetCode</span>`:''}</div>${redoControl}<div class="tip">${esc(desc)}</div></article>`;
 }
 function redoTaskHtml(t){
   const diff=t.difficulty||((config.problems[t.problem_id]||{}).difficulty)||'';
@@ -255,7 +272,7 @@ function redoTaskHtml(t){
   const rowAction=canEdit?`onclick="toggleRedoTask('${id}')"`:'';
   const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setRedoTaskDone('${id}',this.checked)"`:'disabled';
   const deleteControl=canEdit?`<button class="delete-redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">×</button>`:'';
-  return `<article class="problem redo-task ${t.done?'done':''}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} — ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}</div></article>`;
+  return `<article class="problem redo-task ${t.done?'done':''}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${tagHtml(t)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} — ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}</div></article>`;
 }
 function findItem(id){
   for(const day of config.days){
@@ -279,8 +296,7 @@ async function setDone(id,done){
   return saveItem(id,{done});
 }
 async function setRedo(id,redo){
-  await saveItem(id,{redo});
-  return reprojectRedo();
+  return saveItem(id,{redo});
 }
 async function setRedoTaskDone(id,done){
   return saveRedoTask(id,{done});
@@ -294,9 +310,6 @@ async function saveRedoTask(id,payload){
 async function deleteRedoTask(id){
   if(!confirm('Delete this projected redo task?'))return;
   return saveFetch('/api/redo-task/'+encodeURIComponent(id),{method:'DELETE'},'Deleting...','Deleted');
-}
-async function reprojectRedo(){
-  return saveFetch('/api/redo/reproject',{method:'POST'},'Reprojecting...','Reprojected');
 }
 async function saveFetch(url,options,busy,ok){
   if(!canEdit)return;
@@ -332,7 +345,7 @@ function applyFilters(){
   document.querySelectorAll('.day').forEach(d=>d.classList.toggle('hidden',!d.querySelector('.problem:not(.hidden)')));
 }
 ['search','sectionFilter','doneFilter','redoFilter'].forEach(id=>$(id).addEventListener('input',applyFilters));
-$('reprojectRedo').onclick=reprojectRedo;
+$('tagFilter').onchange=render;
 $('toggleDays').onclick=()=>{
   const ds=[...document.querySelectorAll('.day:not(.hidden)')];
   const anyOpen=ds.some(d=>d.open);

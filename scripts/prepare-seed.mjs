@@ -1,3 +1,4 @@
+import { addTags } from './tags.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const source = new URL('../../problem-dashboard/problem-dashboard-config.json', import.meta.url);
@@ -9,6 +10,7 @@ if (!Array.isArray(config.days) || !config.days.every(day => Array.isArray(day.i
   throw new Error('The source JSON does not contain a dashboard schedule.');
 }
 
+addTags(config);
 const document = JSON.stringify(config);
 if (Buffer.byteLength(document) > 1_990_000) {
   throw new Error('The dashboard is too large to import as a single D1 row.');

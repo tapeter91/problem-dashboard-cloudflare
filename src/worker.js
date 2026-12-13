@@ -172,11 +172,12 @@ async function handleApi(request, url, db, role) {
   if (method === 'PATCH' && itemMatch) {
     const id = decodeId(itemMatch[1]);
     const patch = await readPatch(request, { done: 'boolean', redo: 'boolean' });
-    return changeState(db, config => {
+    return changeState(db, (config, timestamp) => {
       for (const day of config.days) {
         const item = day.items.find(candidate => candidate.id === id);
         if (item) {
           Object.assign(item, patch);
+          if ('done' in patch || 'redo' in patch) reproject(config, timestamp);
           return;
         }
       }
@@ -188,13 +189,14 @@ async function handleApi(request, url, db, role) {
   if (taskMatch && (method === 'PATCH' || method === 'DELETE')) {
     const id = decodeId(taskMatch[1]);
     const patch = method === 'PATCH' ? await readPatch(request, { done: 'boolean', notes: 'string' }) : null;
-    return changeState(db, config => {
+    return changeState(db, (config, timestamp) => {
       const schedule = config.redo_schedule;
       const index = schedule.tasks.findIndex(task => task.id === id);
       if (index === -1) throw new RequestError(404, `Unknown redo task id: ${id}`);
 
       if (patch) {
         Object.assign(schedule.tasks[index], patch);
+        if ('done' in patch) reproject(config, timestamp);
         return;
       }
       schedule.tasks.splice(index, 1);

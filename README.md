@@ -72,3 +72,19 @@ Run `npm.cmd run deploy` for app updates that keep the current accounts. Export 
 New-Item -ItemType Directory -Path .migration -Force | Out-Null
 npx.cmd wrangler d1 export DB --remote --output .migration/dashboard-backup.sql
 ```
+
+## Problem tags and redo scheduling
+
+Both views filter agenda items and projected tasks by problem tag. The original catalog is STANDARD. The 25 EXTRA items start solved in Optional. Each change to done or redo recalculates the schedule in the same revision as the edit. Run `node --test scripts/dashboard.test.mjs` to check this behavior.
+
+Fresh seeds include the tags. For a database that predates tags, take a private snapshot and generate the revision-guarded update from the project directory.
+
+```powershell
+New-Item -ItemType Directory -Force .migration | Out-Null
+npx.cmd wrangler d1 execute DB --remote --json --command "SELECT revision, document FROM dashboard_state WHERE id=1" | Set-Content -Encoding utf8 .migration/snapshot.json
+node scripts/prepare-tags.mjs .migration/snapshot.json
+npx.cmd wrangler d1 execute DB --remote --file .migration/tags.sql
+npx.cmd wrangler d1 execute DB --remote --command "SELECT j.value->>'tag' AS tag, count(*) FROM dashboard_state, json_each(document,'$.problems') j GROUP BY tag"
+```
+
+If the revision changed before import, the update skips the row. Check the counts and regenerate from a fresh snapshot if required.

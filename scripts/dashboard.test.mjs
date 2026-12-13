@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { timingSafeEqual } from 'node:crypto';
+import worker from '../src/worker.js';
+import { addTags } from '../scripts/tags.mjs';
+
+test('tag import keeps existing progress and can be repeated after edits', () => {
+  const config = { problems: { old: {} }, days: [1,2,4,5].map(learning_day => ({ learning_day, items: [] })) };
+  addTags(config);
+  assert.equal(config.problems.old.tag, 'STANDARD');
+  assert.deepEqual(config.days.map(d => d.items.length), [6,8,10,1]);
+  assert.ok(config.days.flatMap(d => d.items).every(i => i.done && !i.redo && config.problems[i.problem_id].tag === 'EXTRA'));
+  config.days[0].items[0].done = false;
+  const before = structuredClone(config);
+  addTags(config);
+  assert.deepEqual(config, before);
+});
+
+test('each checkbox projects in the same write and preserves existing redo progress and deletions', async () => {
+  crypto.subtle.timingSafeEqual ??= timingSafeEqual;
+  let revision = 0;
+  let document = JSON.stringify({ days: [{ learning_day: 1, items: [{ id: 'a', title: 'A' }] }] });
+  const env = {
+    DASHBOARD_USERS: JSON.stringify({ test: { role: 'admin', password: 'local' } }),
+    DB: { prepare: () => ({
+      first: () => ({ document, revision }),
+      bind: (next, expected) => ({ run() {
+        assert.equal(expected, revision);
+        document = next;
+        revision++;
+        return { meta: { changes: 1 } };
+      } }),
+    }) },
+  };
+  async function patch(path, data) {
+    const before = revision;
+    const response = await worker.fetch(new Request('https://test.local/api/' + path, {
+      method: data ? 'PATCH' : 'DELETE', headers: { Authorization: 'Basic ' + btoa('test:local') },
+      body: JSON.stringify(data),
+    }), env);
+    assert.equal(response.status, 200);
+    assert.equal(revision, before + 1);
+    const config = await response.json();
+    if (data) assert.equal(config.redo_schedule.last_projected_at, config.updated_at);
+    return config.redo_schedule.tasks;
+  }
+  const tasks = await patch('item/a', { redo: true });
+  assert.deepEqual(tasks.map(t => t.target_day), [2,4,8]);
+  const first = 'redo-task/' + tasks[0].id;
+  await patch(first, { done: true, notes: 'keep' });
+  await patch('redo-task/' + tasks[1].id);
+  for (const done of [true,false]) {
+    const updated = await patch('item/a', { done });
+    assert.equal(updated.length, 2);
+    assert.equal(updated[0].done, true);
+    assert.equal(updated[0].notes, 'keep');
+  }
+  assert.equal((await patch(first, { done: false }))[0].done, false);
+  assert.equal((await patch('item/a', { redo: false })).length, 0);
+  assert.equal((await patch('item/a', { redo: true })).length, 2);
+});

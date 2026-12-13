@@ -88,3 +88,7 @@ npx.cmd wrangler d1 execute DB --remote --command "SELECT j.value->>'tag' AS tag
 ```
 
 If the revision changed before import, the update skips the row. Check the counts and regenerate from a fresh snapshot if required.
+
+## Light preview
+
+Open `/preview.html` for the responsive light layout. It shares `dashboard.js` with the modern view and uses the same live D1 data and account roles. Editor changes are saved immediately.

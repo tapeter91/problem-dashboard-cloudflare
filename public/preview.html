@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java interview prep · Prepboard</title>
+  <link rel="stylesheet" href="/preview.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 11 16 4 30 11 16 18Z" fill="currentColor"/><path d="m2 17 14 7 14-7M2 23l14 7 14-7"/></svg>Prepboard</strong>
+  <span class="preview">Preview</span>
+  <a href="/">Classic</a><a href="/problem-dashboard-modern.html">Modern</a>
+</div></nav>
+<main class="wrap">
+  <header><h1>Java interview prep</h1><span class="live">Live data</span>
+    <span id="accessMode" hidden>Read-only</span><span id="saveStatus" role="status"></span>
+  </header>
+  <div class="overview">
+    <section id="metrics"></section>
+    <section id="workload"></section>
+  </div>
+  <div class="heading"><h2>Study plan</h2><button id="toggleDays">Collapse all</button></div>
+  <div class="filters">
+    <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search problems or topics" aria-label="Search problems or topics"></label>
+    <select id="sectionFilter" aria-label="Section"><option value="all">All sections</option><option value="must_solve">Must solve</option><option value="optional">Optional</option><option value="mixed_practice">Mixed practice</option><option value="mock_interview">Mock interview</option><option value="task_redo">Task redos</option></select>
+    <select id="doneFilter" aria-label="Status"><option value="all">All statuses</option><option value="open">Open only</option><option value="done">Done only</option></select>
+    <select id="redoFilter" aria-label="Redo"><option value="all">All redo statuses</option><option value="redo">Redo only</option><option value="not-redo">Not redo</option></select>
+    <select id="tagFilter" aria-label="Problem tag"><option value="all">All tags</option><option value="STANDARD">STANDARD only</option><option value="EXTRA">EXTRA only</option></select>
+  </div>
+  <section id="days"></section>
+  <p id="empty" hidden>No matching problems. Try changing the filters.</p>
+</main>
+<script src="/dashboard.js"></script>
+</body></html>

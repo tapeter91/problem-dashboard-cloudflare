@@ -101,6 +101,9 @@ function sectionHtml(day,sec){
     .filter(i=>i.section===sec)
     .slice()
     .sort((a,b)=>{
+      // Stable sort keeps EXTRA items in their original insertion order after STANDARD.
+      const extraA=problemTag(a)==='EXTRA',extraB=problemTag(b)==='EXTRA';
+      if(extraA||extraB)return Number(extraA)-Number(extraB);
       const pa=config.problems[a.problem_id]||{};
       const pb=config.problems[b.problem_id]||{};
       const da=a.difficulty||pa.difficulty||'';

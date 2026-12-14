@@ -19,6 +19,7 @@
 
   // NeetCode uses different slugs for some problems in the original catalog.
   const neetAliases = {
+    'copy-list-with-random-pointer': 'copy-linked-list-with-random-pointer',
     'alien-dictionary': 'foreign-dictionary',
     'best-time-to-buy-and-sell-stock': 'buy-and-sell-crypto',
     'binary-tree-level-order-traversal': 'level-order-traversal-of-binary-tree',
@@ -67,7 +68,7 @@
   // These have question pages even though the imported catalog lacks the 150 badge.
   const additionalQuestions = new Set([
     'middle-of-the-linked-list', 'palindrome-linked-list', 'add-two-numbers',
-    'intersection-of-two-linked-lists', 'reverse-linked-list-ii', 'swap-nodes-in-pairs',
+    'intersection-of-two-linked-lists', 'reverse-linked-list-ii', 'swap-nodes-in-pairs', 'copy-list-with-random-pointer',
   ]);
 
   window.neetcodeTag = function (problem) {

@@ -25,6 +25,7 @@ const extras = [
   [4, 'Exclusive Time of Functions', 'Medium', 'Compute exclusive execution times from start and end logs of nested calls.'],
   [5, 'Add Two Numbers', 'Medium', 'Add two integers stored as reversed linked lists of digits and return the sum in the same format.'],
   [5, 'Intersection of Two Linked Lists', 'Easy', 'Return the first node shared by two singly linked lists, or null if they do not intersect. Compare node references, not values, and leave both lists unchanged.', false],
+  [5, 'Reverse Linked List II', 'Medium', 'LeetCode 92. Reverse the nodes at 1-based positions left through right inclusive and return the resulting head. Keep all other nodes in their original order. The list has 1 <= n <= 500 nodes with values from -500 to 500, and 1 <= left <= right <= n. Follow-up: Can you do it in a single pass?', false],
 ];
 
 export function addTags(config) {

@@ -8,7 +8,10 @@ test('tag import keeps existing progress and can be repeated after edits', () =>
   const config = { problems: { old: {} }, days: [1,2,4,5].map(learning_day => ({ learning_day, items: [] })) };
   addTags(config);
   assert.equal(config.problems.old.tag, 'STANDARD');
-  assert.deepEqual(config.days.map(d => d.items.length), [6,8,10,2]);
+  assert.deepEqual(config.days.map(d => d.items.length), [6,8,10,3]);
+  const reverse = config.days[3].items.find(i => i.problem_id === 'reverse-linked-list-ii');
+  assert.equal(reverse.done, false);
+  assert.equal(reverse.difficulty, 'Medium');
   const items = config.days.flatMap(d => d.items);
   assert.equal(items.filter(i => i.done).length, 25);
   const intersection = config.days[3].items.find(i => i.problem_id === 'intersection-of-two-linked-lists');

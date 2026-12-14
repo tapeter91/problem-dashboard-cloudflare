@@ -86,7 +86,7 @@ function workloadChartHtml(){
     const title=`Day ${r.day}: ${r.total} total (${r.must} must/mixed, ${r.optional} optional, ${r.redo} redo todo)`;
     return `<div class="bar-wrap" title="${esc(title)}"><div class="bar-total">${r.total}</div><div class="bar"><div class="seg must" style="height:${mustH}%"></div><div class="seg optional" style="height:${optionalH}%"></div><div class="seg redo" style="height:${redoH}%"></div></div><div class="bar-label">D${r.day}</div></div>`;
   }).join('');
-  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1–${lastDay}: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart" style="grid-template-columns:repeat(${lastDay},minmax(18px,1fr))">${bars}</div>`;
+  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1â€“${lastDay}: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart" style="grid-template-columns:repeat(${lastDay},minmax(18px,1fr))">${bars}</div>`;
 }
 function dayHtml(day){
   const total=day.items.length,done=day.items.filter(i=>i.done).length;
@@ -124,15 +124,14 @@ function problemHtml(day,i){
   const desc=p.description||'';
   const diff=i.difficulty||p.difficulty||'';
   const redo=!!i.redo;
-  const nc=!!p.neetcode;
-  const ncTitle=p.neetcode_category?`NeetCode 150 - ${p.neetcode_category}`:'NeetCode 150';
+  const badge=neetcodeTag(p);
   const id=esc(i.id);
   const rowAction=canEdit?`onclick="toggleProblem('${id}')"`:'';
   const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setDone('${id}',this.checked)"`:'disabled';
   const redoControl=canEdit
     ? `<button class="redo-btn ${redo?'active':''}" title="Mark this for future redo" onclick="event.stopPropagation(); setRedo('${id}',${!redo})">REDO</button>`
     : redo?'<span class="redo-btn active">REDO</span>':'';
-  return `<article class="problem ${i.section} ${i.done?'done':''} ${redo?'redo':''}" data-problem-id="${esc(i.problem_id)}" data-kind="problem" data-id="${id}" data-title="${esc(i.title.toLowerCase())}" data-topic="${esc(day.topic.toLowerCase())}" data-section="${i.section}" data-done="${i.done}" data-redo="${redo}" data-neetcode="${nc}" ${rowAction}><input type="checkbox" ${i.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(i.title)}</span>${tagHtml(i)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${nc?`<span class="neetcode-tag" title="${esc(ncTitle)}">NeetCode</span>`:''}</div>${redoControl}<div class="tip">${esc(desc)}${leetcodeHint(i.problem_id)}</div></article>`;
+  return `<article class="problem ${i.section} ${i.done?'done':''} ${redo?'redo':''}" data-problem-id="${esc(i.problem_id)}" data-kind="problem" data-id="${id}" data-title="${esc(i.title.toLowerCase())}" data-topic="${esc(day.topic.toLowerCase())}" data-section="${i.section}" data-done="${i.done}" data-redo="${redo}" data-neetcode="${!!badge}" ${rowAction}><input type="checkbox" ${i.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(i.title)}</span>${tagHtml(i)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${badge}</div>${redoControl}<div class="tip">${esc(desc)}${leetcodeHint(i.problem_id)}</div></article>`;
 }
 function redoTaskHtml(t){
   const diff=t.difficulty||((config.problems[t.problem_id]||{}).difficulty)||'';
@@ -141,8 +140,8 @@ function redoTaskHtml(t){
   const id=esc(t.id);
   const rowAction=canEdit?`onclick="toggleRedoTask('${id}')"`:'';
   const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setRedoTaskDone('${id}',this.checked)"`:'disabled';
-  const deleteControl=canEdit?`<button class="delete-redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">×</button>`:'';
-  return `<article class="problem redo-task ${t.done?'done':''}" data-problem-id="${esc(t.problem_id)}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${tagHtml(t)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} — ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}${leetcodeHint(t.problem_id)}</div></article>`;
+  const deleteControl=canEdit?`<button class="delete-redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">Ã—</button>`:'';
+  return `<article class="problem redo-task ${t.done?'done':''}" data-problem-id="${esc(t.problem_id)}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${tagHtml(t)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${neetcodeTag(config.problems[t.problem_id])}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} â€” ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}${leetcodeHint(t.problem_id)}</div></article>`;
 }
 function findItem(id){
   for(const day of config.days){

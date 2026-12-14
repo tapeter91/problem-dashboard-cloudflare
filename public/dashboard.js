@@ -86,7 +86,7 @@ function workloadChartHtml(){
     const title=`Day ${r.day}: ${r.total} total (${r.must} must/mixed, ${r.optional} optional, ${r.redo} redo todo)`;
     return `<div class="bar-wrap" title="${esc(title)}"><div class="bar-total">${r.total}</div><div class="bar"><div class="seg must" style="height:${mustH}%"></div><div class="seg optional" style="height:${optionalH}%"></div><div class="seg redo" style="height:${redoH}%"></div></div><div class="bar-label">D${r.day}</div></div>`;
   }).join('');
-  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1â€“${lastDay}: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart" style="grid-template-columns:repeat(${lastDay},minmax(18px,1fr))">${bars}</div>`;
+  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1&ndash;${lastDay}: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart" style="grid-template-columns:repeat(${lastDay},minmax(18px,1fr))">${bars}</div>`;
 }
 function dayHtml(day){
   const total=day.items.length,done=day.items.filter(i=>i.done).length;
@@ -143,8 +143,8 @@ function redoTaskHtml(t){
   const id=esc(t.id);
   const rowAction=canEdit?`onclick="toggleRedoTask('${id}')"`:'';
   const checkboxAction=canEdit?`onclick="event.stopPropagation()" onchange="setRedoTaskDone('${id}',this.checked)"`:'disabled';
-  const deleteControl=canEdit?`<button class="delete-redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">Ã—</button>`:'';
-  return `<article class="problem redo-task ${t.done?'done':''}" data-problem-id="${esc(t.problem_id)}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${tagHtml(t)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${neetcodeTag(config.problems[t.problem_id])}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} â€” ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}${leetcodeHint(t.problem_id)}</div></article>`;
+  const deleteControl=canEdit?`<button class="delete-redo" aria-label="Delete this projected redo" title="Delete this projected redo" onclick="event.stopPropagation(); deleteRedoTask('${id}')">&times;</button>`:'';
+  return `<article class="problem redo-task ${t.done?'done':''}" data-problem-id="${esc(t.problem_id)}" data-kind="redo-task" data-id="${id}" data-title="${esc((t.title||'').toLowerCase())}" data-topic="${esc((t.source_topic||'').toLowerCase())}" data-section="task_redo" data-done="${!!t.done}" data-redo="true" ${rowAction}><input type="checkbox" ${t.done?'checked':''} ${checkboxAction}><div class="title-row"><span class="title">${esc(t.title)}</span>${tagHtml(t)}${diff?`<span class="difficulty diff-${esc(diff)}">${esc(diff)}</span>`:''}${neetcodeTag(config.problems[t.problem_id])}<span class="redo-meta">${esc(meta)}</span></div>${deleteControl}<div class="tip">Redo from memory. Source: Day ${esc(t.source_day)} &mdash; ${esc(t.source_topic)}.${desc?`<br><br>${esc(desc)}`:''}${leetcodeHint(t.problem_id)}</div></article>`;
 }
 function findItem(id){
   for(const day of config.days){

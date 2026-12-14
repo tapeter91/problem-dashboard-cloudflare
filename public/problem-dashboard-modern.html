@@ -79,13 +79,13 @@
     .redo-details{border:1px solid rgba(197,48,48,.16);border-radius:14px;background:rgba(255,247,247,.65);overflow:visible}
     .redo-details summary{padding:8px 10px;gap:8px;border-bottom:0}
     .redo-details[open] summary{border-bottom:1px solid rgba(197,48,48,.14);margin-bottom:7px}
-    .redo-details summary::before{content:'▸';color:var(--bad);font-weight:900;transition:transform .12s ease}
+    .redo-details summary::before{content:'\25B8';color:var(--bad);font-weight:900;transition:transform .12s ease}
     .redo-details[open] summary::before{transform:rotate(90deg)}
     .redo-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
     .redo-counts{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;font-size:.78rem;color:var(--muted)}
     .redo-counts span{white-space:nowrap}.redo-counts strong{color:var(--accent2)}.redo-counts .todo strong{color:var(--bad)}
     .redo-details .cards{padding:0 10px 10px}
-    .tip{display:none;position:absolute;left:34px;right:10px;top:calc(100% + 6px);z-index:100;background:#ffffff;border:1px solid var(--border);box-shadow:0 18px 44px rgba(25,42,70,.18);border-radius:12px;padding:10px;color:#263247;font-size:.86rem}
+    .tip{pointer-events:none;display:none;position:absolute;left:34px;right:10px;top:calc(100% + 6px);z-index:100;background:#ffffff;border:1px solid var(--border);box-shadow:0 18px 44px rgba(25,42,70,.18);border-radius:12px;padding:10px;color:#263247;font-size:.86rem}
     .problem:hover .tip{display:block}.hidden{display:none!important}.save{min-width:76px;color:var(--muted)}.save.ok{color:var(--good)}.save.err{color:var(--bad)}
     footer{max-width:1500px;margin:8px auto 30px;padding:0 22px;color:var(--muted);font-size:.9rem}code{color:var(--accent2)}
     @media (max-width:1180px){#days{grid-template-columns:repeat(2,minmax(0,1fr))}}

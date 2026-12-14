@@ -92,3 +92,58 @@ If the revision changed before import, the update skips the row. Check the count
 ## Light preview
 
 Open `/preview.html` for the responsive light layout. It shares `dashboard.js` with the modern view and uses the same live D1 data and account roles. Editor changes are saved immediately.
+
+## Problem Dashboard Cloudflare MCP
+
+The standalone Worker in `wrangler.mcp.jsonc` serves Streamable HTTP at
+`https://problem-dashboard-mcp.falconsaglevlist.workers.dev/mcp`.
+The browser and MCP share D1, revision checks and the redo scheduler in
+`src/state.js`. Adding practice items through ChatGPT requires no deployment.
+Reload an already open browser dashboard to see changes made in ChatGPT.
+
+### Tools
+
+- `get_plan` returns the study calendar anchor, totals and review counts.
+- `get_progress` accepts a numeric day, today or tomorrow, an optional inclusive
+  through day and filters for completion, kind, section, tag and redo.
+- `get_redos` lists individual reviews by due day and optional source day.
+- `search_tasks` finds original item IDs by title or slug.
+- `add_tasks` appends a batch to a study day in order. New tasks default to
+  EXTRA, optional, unsolved and unmarked. Send a title, optional difficulty,
+  description and verified LeetCode and NeetCode slugs. Set leetcode_slug
+  to null for custom exercises. Existing same-day items are skipped.
+- `set_task_status` updates done, redo, section or notes by item ID.
+  Clearing redo removes its projections, including completed reviews.
+- `set_redo_status` changes the completion or notes of specific scheduled
+  reviews. Use the review ID, not the original item ID.
+- `remove_redo` deletes a single projection and remembers that deletion.
+- `set_study_day` assigns a study day to an ISO date (default today in
+  Europe/Budapest). Each calendar day advances the plan by one. Re-anchor
+  after a break. Numeric study days work without an anchor.
+
+Example arguments for add_tasks
+
+```json
+{"day":6,"tasks":[{"title":"Example exercise","tag":"EXTRA","section":"optional","leetcode_slug":null,"done":true,"redo":true}]}
+```
+
+### Deployment and authentication
+
+Run `npm ci` and `node --test scripts/*.test.mjs` with Node 24.
+Deploy the web app with `npx wrangler deploy -c wrangler.jsonc` and the MCP
+with `npx wrangler deploy -c wrangler.mcp.jsonc`. Both bindings must point
+at the same dashboard DB. The MCP needs no browser login passwords.
+
+Protect all traffic to the MCP Worker with a Cloudflare Access application,
+restrict its policy to the owner, and enable Managed OAuth with the exact
+ChatGPT callback URL. Disable localhost and loopback clients. Configure
+ACCESS_TEAM_DOMAIN (hostname only), ACCESS_AUDIENCE (application AUD) and
+ALLOWED_EMAILS (comma-separated owner allowlist) on the MCP Worker outside
+Git. The Worker checks the signed Access assertion and rejects unauthenticated
+requests. Set MCP_WRITES_ENABLED to false in the MCP config and redeploy
+to disable all writes.
+
+In ChatGPT choose Plugins, Add, Add custom MCP server, then OAuth and dynamic
+client registration. Use the Worker URL above. Refresh tools in the plugin
+settings after changing schemas. Test with get_progress for day 5 and
+compare to D1. Test writes using the isolated test suite.

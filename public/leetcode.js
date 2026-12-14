@@ -73,16 +73,16 @@
 
   window.neetcodeTag = function (problem) {
     if (!problem?.neetcode && !additionalQuestions.has(problem?.id)) return '';
-    const slug = neetAliases[problem.id] || problem.id;
+    const slug = problem.neetcode_slug || neetAliases[problem.id] || problem.id;
     const url = 'https://neetcode.io/problems/' + encodeURIComponent(slug) + '/question';
     return `<span class="neetcode-tag" data-url="${url}" title="Ctrl + click to open NeetCode">NeetCode</span>`;
   };
 
   window.leetcodeHint = function (id) {
-    const target = related[id];
-    if (target === null) return '<br>Java exercise · No LeetCode link';
-    const label = target ? 'Related LeetCode problem · ' + target.replaceAll('-', ' ') : 'Open on LeetCode';
-    return '<br><strong>Ctrl + click</strong> · ' + label;
+    const target = config.problems[id]?.leetcode_slug === null ? null : related[id];
+    if (target === null) return '<br>Java exercise &middot; No LeetCode link';
+    const label = target ? 'Related LeetCode problem &middot; ' + target.replaceAll('-', ' ') : 'Open on LeetCode';
+    return '<br><strong>Ctrl + click</strong> &middot; ' + label;
   };
 
   // Capture before the row, checkbox, redo and delete handlers can change progress.
@@ -98,8 +98,8 @@
       return;
     }
     const id = row.dataset.problemId;
-    if (!id || related[id] === null) return;
-    const slug = aliases[id] || related[id] || id;
+    if (!id || config.problems[id]?.leetcode_slug === null || related[id] === null) return;
+    const slug = config.problems[id]?.leetcode_slug || aliases[id] || related[id] || id;
     window.open('https://leetcode.com/problems/' + encodeURIComponent(slug) + '/', '_blank', 'noopener,noreferrer');
   }, true);
 })();

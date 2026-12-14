@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "problem-dashboard-mcp",
+  "main": "src/mcp.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "problem-dashboard-cloudflare-db",
+      "database_id": "82f02653-c1ba-45b4-90fa-7c9e02a604f6"
+    }
+  ],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "keep_vars": true,
+  "vars": {
+    "MCP_WRITES_ENABLED": "true"
+  }
+}

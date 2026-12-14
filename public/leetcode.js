@@ -67,7 +67,7 @@
   // These have question pages even though the imported catalog lacks the 150 badge.
   const additionalQuestions = new Set([
     'middle-of-the-linked-list', 'palindrome-linked-list', 'add-two-numbers',
-    'intersection-of-two-linked-lists', 'reverse-linked-list-ii',
+    'intersection-of-two-linked-lists', 'reverse-linked-list-ii', 'swap-nodes-in-pairs',
   ]);
 
   window.neetcodeTag = function (problem) {

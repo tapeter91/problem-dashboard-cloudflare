@@ -124,11 +124,12 @@
     .problem-tag{font-size:10px;font-weight:750;letter-spacing:.04em;border-radius:5px;padding:2px 5px;background:#edf1f7;color:#475569}
     .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
+  <link rel="stylesheet" href="/progress.css">
 </head>
 <body>
 <header>
   <div class="hero-meta"><span class="hero-kicker">Four-week learning system</span><a class="classic-link" href="/problem-dashboard.html">Open classic view</a></div>
-  <h1>Java Interview Sprint</h1>
+  <div class="progress-heading"><h1>Java Interview Sprint</h1><button id="exportProgress">Copy progress</button></div>
   <p class="subtitle">Turn a demanding interview plan into steady momentum. Track daily solves, keep difficult problems in rotation, and see your next workload at a glance.</p>
 </header>
 <section class="toolbar">
@@ -147,4 +148,8 @@
 <script src="/day-panels.js"></script>
 <script src="/leetcode.js"></script>
 <script src="/dashboard.js"></script>
+<script type="module">
+  import { setupExport } from '/progress.js';
+  setupExport(() => config);
+</script>
 </body></html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Java interview prep · Prepboard</title>
   <link rel="stylesheet" href="/preview.css">
+  <link rel="stylesheet" href="/progress.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -13,7 +14,7 @@
   <a href="/">Classic</a><a href="/problem-dashboard-modern.html">Modern</a>
 </div></nav>
 <main class="wrap">
-  <header><h1>Java interview prep</h1><span class="live">Live data</span>
+  <header><h1>Java interview prep</h1><button id="exportProgress">Copy progress</button><span class="live">Live data</span>
     <span id="accessMode" hidden>Read-only</span><span id="saveStatus" role="status"></span>
   </header>
   <div class="overview">
@@ -34,4 +35,8 @@
 <script src="/day-panels.js"></script>
 <script src="/leetcode.js"></script>
 <script src="/dashboard.js"></script>
+<script type="module">
+  import { setupExport } from '/progress.js';
+  setupExport(() => config);
+</script>
 </body></html>

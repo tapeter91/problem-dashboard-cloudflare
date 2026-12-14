@@ -1,0 +1,15 @@
+.progress-heading,#progressDialog .range,#progressDialog .actions{display:flex;align-items:center;gap:12px}
+.progress-heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.progress-heading h1{margin:0}
+#exportProgress,#progressDialog button,#progressDialog select{font:600 14px "Segoe UI",sans-serif;border:1px solid #ccd6e0;background:white;color:#24374a;border-radius:9px;padding:10px 14px;cursor:pointer}
+#exportProgress:hover,#progressDialog button:hover{border-color:#087965}
+#progressDialog{width:min(420px,94vw);padding:24px;border:0;border-radius:18px;color:#192939;background:white;box-shadow:0 20px 70px #11253833}
+#progressDialog::backdrop{background:#10203966}
+#progressDialog h2{margin:0;font-size:21px}
+#progressDialog p{color:#516175;font-size:14px;line-height:1.5}
+#progressDialog label{flex:1;font-size:14px;font-weight:600}
+#progressDialog select{display:block;width:100%;margin-top:5px}
+#progressDialog textarea{width:100%;height:130px;margin-bottom:12px}
+#progressDialog .actions{justify-content:flex-end}
+#progressDialog #copyJson{background:#087965;color:white;border-color:#087965}
+#progressDialog #copyJson:disabled{opacity:.5;cursor:default}

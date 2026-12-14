@@ -93,10 +93,11 @@
     .problem-tag{font-size:10px;font-weight:750;letter-spacing:.04em;border-radius:5px;padding:2px 5px;background:#edf1f7;color:#475569}
     .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
+  <link rel="stylesheet" href="/progress.css">
 </head>
 <body>
 <header>
-  <h1>Java Interview Prep</h1>
+  <div class="progress-heading"><h1>Java Interview Prep</h1><button id="exportProgress">Copy progress</button></div>
   <p class="subtitle">Compact problem dashboard generated from the full agenda. Hover a problem for its description.<span id="editHint" hidden> Click a problem row to toggle done. Mark Redo for problems you could not solve by yourself.</span></p>
 </header>
 <section class="toolbar">
@@ -323,5 +324,9 @@ load().catch(()=>{
   $('saveStatus').textContent='Could not load the dashboard';
   $('saveStatus').className='save err';
 });
+</script>
+<script type="module">
+  import { setupExport } from '/progress.js';
+  setupExport(() => config);
 </script>
 </body></html>

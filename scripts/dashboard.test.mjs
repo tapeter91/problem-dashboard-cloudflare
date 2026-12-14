@@ -70,3 +70,19 @@ test('each checkbox projects in the same write and preserves existing redo progr
   assert.equal((await patch('item/a', { redo: false })).length, 0);
   assert.equal((await patch('item/a', { redo: true })).length, 2);
 });
+
+import { progress } from '../public/progress.js';
+
+test('export groups by due day and separates redo flags from completed reviews', () => {
+  const item = { title: 'A', problem_id: 'a', section: 'optional', done: true, redo: true };
+  const data = {
+    days: [1,2,3].map(learning_day => ({ learning_day, items: learning_day === 1 ? [item] : [] })),
+    problems: { a: { tag: 'EXTRA' } },
+    redo_schedule: { tasks: [{ title: 'A', source_day: 1, target_day: 2, done: false }] },
+  };
+  const { days } = progress(data, 1, 2);
+  assert.deepEqual(Object.keys(days), ['D1', 'D2']);
+  assert.deepEqual(days.D1.optional, [{ title: 'A', tag: 'EXTRA', done: true, redo: true }]);
+  assert.deepEqual(days.D1.task_redos, []);
+  assert.deepEqual(progress(data, 2, 2).days.D2.task_redos, [{ title: 'A', source_day: 'D1', done: false }]);
+});

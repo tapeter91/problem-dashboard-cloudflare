@@ -125,11 +125,12 @@
     .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
   <link rel="stylesheet" href="/progress.css">
+  <link rel="stylesheet" href="/review.css">
 </head>
 <body>
 <header>
   <div class="hero-meta"><span class="hero-kicker">Four-week learning system</span><a class="classic-link" href="/problem-dashboard.html">Open classic view</a></div>
-  <div class="progress-heading"><h1>Java Interview Sprint</h1><button id="exportProgress">Copy progress</button></div>
+  <div class="progress-heading"><h1>Java Interview Sprint</h1><div class="review-actions"><button id="randomReview">Random review</button><button id="exportProgress">Copy progress</button></div></div>
   <p class="subtitle">Turn a demanding interview plan into steady momentum. Track daily solves, keep difficult problems in rotation, and see your next workload at a glance.</p>
 </header>
 <section class="toolbar">
@@ -151,5 +152,9 @@
 <script type="module">
   import { setupExport } from '/progress.js';
   setupExport(() => config);
+</script>
+<script type="module">
+  import { setupReview } from '/review.js';
+  setupReview(() => config);
 </script>
 </body></html>

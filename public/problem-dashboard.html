@@ -94,10 +94,11 @@
     .problem-tag.extra{background:#ffedc5;color:#814600}
   </style>
   <link rel="stylesheet" href="/progress.css">
+  <link rel="stylesheet" href="/review.css">
 </head>
 <body>
 <header>
-  <div class="progress-heading"><h1>Java Interview Prep</h1><button id="exportProgress">Copy progress</button></div>
+  <div class="progress-heading"><h1>Java Interview Prep</h1><div class="review-actions"><button id="randomReview">Random review</button><button id="exportProgress">Copy progress</button></div></div>
   <p class="subtitle">Compact problem dashboard generated from the full agenda. Hover a problem for its description.<span id="editHint" hidden> Click a problem row to toggle done. Mark Redo for problems you could not solve by yourself.</span></p>
 </header>
 <section class="toolbar">
@@ -328,5 +329,9 @@ load().catch(()=>{
 <script type="module">
   import { setupExport } from '/progress.js';
   setupExport(() => config);
+</script>
+<script type="module">
+  import { setupReview } from '/review.js';
+  setupReview(() => config);
 </script>
 </body></html>

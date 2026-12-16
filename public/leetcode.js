@@ -71,10 +71,21 @@
     'intersection-of-two-linked-lists', 'reverse-linked-list-ii', 'swap-nodes-in-pairs', 'copy-list-with-random-pointer',
   ]);
 
+  window.practiceLinks = function (id, problem) {
+    const nc = problem?.neetcode || additionalQuestions.has(id);
+    const ncSlug = problem?.neetcode_slug || neetAliases[id] || id;
+    const lcSlug = problem?.leetcode_slug || aliases[id] || related[id] || id;
+    return {
+      neetcode: nc ? 'https://neetcode.io/problems/' + encodeURIComponent(ncSlug) + '/question' : null,
+      leetcode: !id || problem?.leetcode_slug === null || related[id] === null ? null :
+        'https://leetcode.com/problems/' + encodeURIComponent(lcSlug) + '/',
+      related: !!related[id],
+    };
+  };
+
   window.neetcodeTag = function (problem) {
-    if (!problem?.neetcode && !additionalQuestions.has(problem?.id)) return '';
-    const slug = problem.neetcode_slug || neetAliases[problem.id] || problem.id;
-    const url = 'https://neetcode.io/problems/' + encodeURIComponent(slug) + '/question';
+    const url = window.practiceLinks(problem?.id, problem).neetcode;
+    if (!url) return '';
     return `<span class="neetcode-tag" data-url="${url}" title="Ctrl + click to open NeetCode">NeetCode</span>`;
   };
 
@@ -98,8 +109,7 @@
       return;
     }
     const id = row.dataset.problemId;
-    if (!id || config.problems[id]?.leetcode_slug === null || related[id] === null) return;
-    const slug = config.problems[id]?.leetcode_slug || aliases[id] || related[id] || id;
-    window.open('https://leetcode.com/problems/' + encodeURIComponent(slug) + '/', '_blank', 'noopener,noreferrer');
+    const url = window.practiceLinks(id, config.problems[id]).leetcode;
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
   }, true);
 })();

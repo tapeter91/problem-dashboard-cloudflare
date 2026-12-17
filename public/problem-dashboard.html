@@ -114,6 +114,7 @@
   </div>
 </section>
 <main><section class="metrics" id="metrics"></section><section class="workload" id="workload"></section><section id="days"></section></main>
+<script src="/workload.js"></script>
 <script src="/day-panels.js"></script>
 <script src="/leetcode.js"></script>
 <script>
@@ -179,16 +180,6 @@ function workloadForDay(dayNumber){
   const must=day.items.filter(i=>['must_solve','mixed_practice','mock_interview'].includes(i.section)&&!i.done).length;
   const optional=day.items.filter(i=>i.section==='optional'&&!i.done).length;
   return {day:dayNumber,must,optional,redo:redoTodo,total:must+optional+redoTodo};
-}
-function workloadChartHtml(){
-  const rows=Array.from({length:26},(_,i)=>workloadForDay(i+1));
-  const max=Math.max(1,...rows.map(r=>r.total));
-  const bars=rows.map(r=>{
-    const mustH=r.must/max*100, optionalH=r.optional/max*100, redoH=r.redo/max*100;
-    const title=`Day ${r.day}: ${r.total} total (${r.must} must/mixed, ${r.optional} optional, ${r.redo} redo todo)`;
-    return `<div class="bar-wrap" title="${esc(title)}"><div class="bar-total">${r.total}</div><div class="bar"><div class="seg must" style="height:${mustH}%"></div><div class="seg optional" style="height:${optionalH}%"></div><div class="seg redo" style="height:${redoH}%"></div></div><div class="bar-label">D${r.day}</div></div>`;
-  }).join('');
-  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1&ndash;26: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart">${bars}</div>`;
 }
 function dayHtml(day){
   const total=day.items.length,done=day.items.filter(i=>i.done).length;

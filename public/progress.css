@@ -13,3 +13,8 @@
 #progressDialog .actions{justify-content:flex-end}
 #progressDialog #copyJson{background:#087965;color:white;border-color:#087965}
 #progressDialog #copyJson:disabled{opacity:.5;cursor:default}
+#workload .workload-head,.chart-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#codingOnly{font:600 13px "Segoe UI",sans-serif;color:#285d55;border:1px solid #a6cac2;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+#codingOnly:hover{border-color:#087965}
+#codingOnly[aria-pressed=true]{color:white;background:#087965;border-color:#087965}
+#codingOnly[aria-pressed=true]::before{content:"\2713  "}

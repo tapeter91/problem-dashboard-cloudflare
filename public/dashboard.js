@@ -77,17 +77,6 @@ function workloadForDay(dayNumber){
   const optional=day.items.filter(i=>i.section==='optional'&&!i.done).length;
   return {day:dayNumber,must,optional,redo:redoTodo,total:must+optional+redoTodo};
 }
-function workloadChartHtml(){
-  const lastDay=Math.max(1,...config.days.map(d=>Number(d.learning_day)||0),...redoTasks().map(t=>Number(t.target_day)||0));
-  const rows=Array.from({length:lastDay},(_,i)=>workloadForDay(i+1));
-  const max=Math.max(1,...rows.map(r=>r.total));
-  const bars=rows.map(r=>{
-    const mustH=r.must/max*100, optionalH=r.optional/max*100, redoH=r.redo/max*100;
-    const title=`Day ${r.day}: ${r.total} total (${r.must} must/mixed, ${r.optional} optional, ${r.redo} redo todo)`;
-    return `<div class="bar-wrap" title="${esc(title)}"><div class="bar-total">${r.total}</div><div class="bar"><div class="seg must" style="height:${mustH}%"></div><div class="seg optional" style="height:${optionalH}%"></div><div class="seg redo" style="height:${redoH}%"></div></div><div class="bar-label">D${r.day}</div></div>`;
-  }).join('');
-  return `<div class="workload-head"><div><h2>Daily workload projection</h2><div class="workload-note">Open planned work for Day 1&ndash;${lastDay}: required/mixed + optional + redo todo.</div></div><div class="legend"><span><i class="swatch sw-must"></i>must/mixed</span><span><i class="swatch sw-optional"></i>optional</span><span><i class="swatch sw-redo"></i>redo todo</span></div></div><div class="chart" style="grid-template-columns:repeat(${lastDay},minmax(18px,1fr))">${bars}</div>`;
-}
 function dayHtml(day){
   const total=day.items.length,done=day.items.filter(i=>i.done).length;
   const due=redoTasksForDay(day.learning_day);
